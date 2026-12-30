@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+================================================================================
+  PUSH--FORWARD | push--forward.com
+  Single-page site. Upload these three files to the same folder:
+    index.html
+    logo.png        header, footer, favicon
+    logo-hero.jpg   hero visual, social share image
+
+  WHAT TO SWAP (search this file for the tag in brackets)
+    [SWAP 1: FORMSPREE]    The contact form's action URL
+    [SWAP 2: SCHEDULING]   Your Calendly or other booking link
+    [SWAP 3: PROMO]        The seasonal spotlight strip
+
+  FUTURE SUB-PAGES
+    Give each page its own folder with an index.html inside. That produces clean
+    URLs on GitHub Pages, Cloudflare Pages, and Vercel with no configuration.
+
+      /services/index.html            Full detail behind the three solution cards
+      /talent-solutions/index.html    Specialist and workforce support
+      /careers/index.html             Open roles and specialist applications
+
+    When you add the first one:
+      1. Move the CSS and the bottom script into shared files (/assets/...).
+      2. Change ./logo.png to /logo.png, and #services to /#services.
+      3. Uncomment the matching link in the header nav.
+      4. Give the page its own title, description, canonical, and og:url.
+      5. Consider replacing the Tailwind CDN script with a compiled CSS file
+         (npx @tailwindcss/cli), which Tailwind recommends for production.
+================================================================================
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>PUSH--FORWARD | Business Operations Consulting & Managed Services | Sacramento, CA</title>
+<meta name="description" content="Integrated accounting, intelligent automation, and business operations, deployed by vetted specialists under one roof. Book a free 15-minute ops audit.">
+<link rel="canonical" href="https://push--forward.com/">
+<link rel="icon" type="image/png" href="./logo.png">
+<meta name="theme-color" content="#0B0D0F">
+
+<!-- Social sharing. Image URLs must be absolute, so they work once the site is live. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PUSH--FORWARD">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://push--forward.com/">
+<meta property="og:title" content="PUSH--FORWARD | Smarter Operations. Stronger Financials.">
+<meta property="og:description" content="Integrated accounting, intelligent automation, and business operations, deployed by vetted specialists under one roof.">
+<meta property="og:image" content="https://push--forward.com/logo-hero.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1884">
+<meta property="og:image:height" content="1472">
+<meta property="og:image:alt" content="PUSH--FORWARD logo: a glowing green and black arrow pointing right">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Structured data for search engines -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": "https://push--forward.com/#business",
+  "name": "PUSH--FORWARD",
+  "description": "Full-service business operations consulting and managed services agency, powered by a vetted network of specialists across finance, technology, and operations.",
+  "url": "https://push--forward.com/",
+  "logo": "https://push--forward.com/logo.png",
+  "image": "https://push--forward.com/logo-hero.jpg",
+  "email": "solutions@push--forward.com",
+  "telephone": "+1-415-691-1990",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Sacramento",
+    "addressRegion": "CA",
+    "addressCountry": "US"
+  },
+  "areaServed": { "@type": "Country", "name": "United States" },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Solutions",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Accounting & Financial Operations" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Technology & Intelligent Automation" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Business Operations & Process Optimization" } }
+    ]
+  }
+}
+</script>
+
+<!-- Brand tokens and custom components -->
+<style>
+  :root {
+    /* Brand colors: change these to restyle the whole site */
+    --bg-dark: #0B0D0F;
+    --bg-card: #14171A;
+    --text-main: #F3F4F6;
+    --accent-green: #39FF14;
+
+    /* Supporting tones */
+    --text-soft: #B4BBC4;
+    --line: #2A3036;
+    --field-line: #7A848F;
+    --error: #FF9B8F;
+    --glow: rgba(57, 255, 20, .22);      /* accent-green at 22% */
+    --glow-soft: rgba(57, 255, 20, .09); /* accent-green at 9% */
+  }
+
+  /* Order matters: Tailwind utilities must be able to override components */
+  @layer theme, base, components, utilities;
+
+  @layer components {
+    html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+    body {
+      margin: 0;
+      color: var(--text-main);
+      font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      /* Dot grid across the page */
+      background: radial-gradient(rgba(243, 244, 246, .075) 1px, transparent 1.5px) 0 0 / 26px 26px var(--bg-dark);
+    }
+    h1, h2, h3 { line-height: 1.12; letter-spacing: -0.025em; text-wrap: balance; }
+    :focus-visible { outline: 3px solid var(--accent-green); outline-offset: 3px; }
+
+    .wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; }
+    @media (min-width: 640px) { .wrap { padding-inline: 2rem; } }
+
+    /* Keeps the name, email, and phone from breaking at their hyphens */
+    .nowrap { white-space: nowrap; }
+
+    .skip-link {
+      position: absolute; left: 1rem; top: -6rem; z-index: 100; border-radius: .5rem;
+      padding: .75rem 1.25rem; background: var(--accent-green); color: var(--bg-dark); font-weight: 700;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* ---------- Soft green light behind the hero and contact sections ---------- */
+    .glow-right { background: radial-gradient(48rem 17rem at 80% 50%, var(--glow-soft), transparent 70%); }
+    .glow-left  { background: radial-gradient(44rem 17rem at 15% 50%, var(--glow-soft), transparent 70%); }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 3rem; padding: .65rem 1.4rem; border-radius: .6rem; border: 1px solid transparent;
+      font-weight: 700; line-height: 1.25; text-align: center; cursor: pointer;
+      transition: background-color .2s, border-color .2s, box-shadow .2s, transform .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: none; }
+    .btn-primary { background: var(--accent-green); color: var(--bg-dark); }
+    .btn-primary:hover { box-shadow: 0 6px 28px var(--glow); }
+    .btn-secondary { background: var(--bg-card); border-color: var(--field-line); }
+    .btn-secondary:hover { border-color: var(--accent-green); }
+    .btn[disabled] { opacity: .6; cursor: progress; transform: none; }
+
+    /* ---------- Hero frame ---------- */
+    .frame {
+      overflow: hidden; border-radius: 1.25rem; border: 1px solid var(--accent-green);
+      box-shadow: 0 0 0 6px var(--glow-soft), 0 0 60px var(--glow);
+    }
+
+    /* ---------- Cards: the whole card is one link to the form ---------- */
+    .card {
+      position: relative; display: flex; flex-direction: column;
+      padding: 1.5rem; border-radius: 1rem;
+      background: var(--bg-card); border: 1px solid var(--line);
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+    }
+    .card:hover, .card:focus-within { transform: translateY(-4px); border-color: var(--accent-green); box-shadow: 0 12px 36px var(--glow-soft); }
+    .card-featured { border-color: var(--accent-green); box-shadow: 0 0 36px var(--glow-soft); }
+    .card-link::after { content: ""; position: absolute; inset: 0; border-radius: 1rem; }
+    .card-link:focus-visible { outline: none; }
+    .card-link:focus-visible::after { outline: 3px solid var(--accent-green); outline-offset: 3px; }
+    .card-arrow { width: 1.25rem; height: 1.25rem; margin-left: auto; color: var(--text-soft); transition: color .2s, transform .2s; }
+    .card:hover .card-arrow, .card:focus-within .card-arrow { color: var(--accent-green); transform: translateX(4px); }
+
+    /* ---------- Icons ---------- */
+    .icon { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    .badge {
+      display: grid; place-items: center; flex: none; width: 3rem; height: 3rem; border-radius: .8rem;
+      color: var(--accent-green); background: var(--bg-dark); border: 1px solid rgba(57, 255, 20, .4);
+      box-shadow: 0 0 20px var(--glow), inset 0 0 12px var(--glow-soft);
+    }
+    .badge .icon { width: 1.5rem; height: 1.5rem; }
+    .badge-sm { width: 2.5rem; height: 2.5rem; border-radius: .65rem; }
+    .badge-sm .icon { width: 1.2rem; height: 1.2rem; }
+
+    .pill { padding: .25rem .7rem; border-radius: 99px; border: 1px solid #3A424A; background: var(--bg-dark); font-size: .875rem; }
+
+    /* ---------- Promo strip ---------- */
+    .promo {
+      border-radius: 1rem; border: 1px solid var(--accent-green);
+      background: linear-gradient(90deg, rgba(57, 255, 20, .16), rgba(57, 255, 20, .03)), var(--bg-card);
+    }
+
+    /* ---------- Form ---------- */
+    .field label { display: block; margin-bottom: .35rem; font-weight: 600; }
+    .field input, .field select, .field textarea {
+      display: block; width: 100%; min-height: 2.85rem; padding: .6rem .85rem;
+      background-color: var(--bg-dark); color: var(--text-main);
+      border: 1px solid var(--field-line); border-radius: .6rem; font: inherit;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .field select {
+      appearance: none; padding-right: 2.75rem;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23F3F4F6' stroke-width='2'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 1rem center;
+    }
+    .field select option { background: var(--bg-card); color: var(--text-main); }
+    .field :is(input, select, textarea):hover { border-color: var(--text-main); }
+    .field :is(input, select, textarea):focus { outline: none; border-color: var(--accent-green); box-shadow: 0 0 0 2px var(--accent-green); }
+    .trap { position: absolute; left: -9999px; }
+    .form-status { padding: .8rem 1rem; border-radius: .6rem; border: 1px solid var(--accent-green); background: var(--bg-dark); }
+    .form-status:empty { display: none; }
+    .form-status.is-error { border-color: var(--error); color: var(--error); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+      .btn:hover, .card:hover, .card:focus-within, .card:hover .card-arrow, .card:focus-within .card-arrow { transform: none; }
+    }
+  }
+</style>
+
+<!-- Tailwind CSS v4 via CDN, with the brand colors exposed as utilities (text-soft, bg-card, ...) -->
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+  @theme inline {
+    --color-ink: var(--bg-dark);
+    --color-card: var(--bg-card);
+    --color-main: var(--text-main);
+    --color-soft: var(--text-soft);
+    --color-line: var(--line);
+    --color-accent: var(--accent-green);
+  }
+</style>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- Shared arrow icon, reused by every card -->
+<svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<!-- ============================== HEADER ============================== -->
+<header class="sticky top-0 z-50 border-b border-line bg-ink">
+  <div class="wrap flex items-center justify-between gap-4 py-2">
+    <a href="#top" class="shrink-0" aria-label="PUSH--FORWARD home">
+      <img src="./logo.png" alt="PUSH--FORWARD Logo" width="720" height="497" class="h-14 w-auto">
+    </a>
+    <nav class="flex items-center gap-8" aria-label="Main">
+      <a class="hidden py-2 font-medium transition-colors hover:text-accent sm:block" href="#services">Solutions</a>
+      <a class="hidden py-2 font-medium transition-colors hover:text-accent sm:block" href="#engagements">Engagements</a>
+      <!-- Future sub-pages: uncomment each link when its page goes live
+      <a class="hidden py-2 font-medium transition-colors hover:text-accent sm:block" href="/services/">Services</a>
+      <a class="hidden py-2 font-medium transition-colors hover:text-accent sm:block" href="/talent-solutions/">Talent Solutions</a>
+      <a class="hidden py-2 font-medium transition-colors hover:text-accent sm:block" href="/careers/">Careers</a>
+      -->
+      <a class="btn btn-primary" href="#contact" data-booking data-service="Free 15-Min Ops Audit">Free Ops Audit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" class="outline-none">
+
+  <!-- ============================== HERO ============================== -->
+  <section id="top" class="glow-right" aria-labelledby="hero-title">
+    <div class="wrap grid items-center gap-10 py-12 lg:grid-cols-2 lg:gap-14 lg:py-16">
+      <div>
+        <h1 id="hero-title" class="text-[2.15rem] font-extrabold sm:text-5xl lg:text-[2.7rem] xl:text-[3.5rem]">
+          <span class="block">Smarter Operations.</span>
+          <span class="block">Stronger Financials.</span>
+        </h1>
+        <p class="mt-5 max-w-lg text-lg text-soft">
+          Integrated accounting, intelligent automation, and business operations—deployed by vetted specialists under one roof.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a class="btn btn-primary" href="#contact" data-booking data-service="Free 15-Min Ops Audit">Free 15-Min Ops Audit</a>
+          <a class="btn btn-secondary" href="#services">Explore Solutions</a>
+        </div>
+      </div>
+      <div class="frame">
+        <!-- Decorative: the name is already announced by the header logo -->
+        <img src="./logo-hero.jpg" alt="" width="1884" height="1472" fetchpriority="high" class="block aspect-[16/10] w-full object-cover">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== SOLUTIONS ============================== -->
+  <section id="services" class="py-8 lg:py-10" aria-labelledby="services-title">
+    <div class="wrap">
+      <h2 id="services-title" class="text-3xl font-extrabold sm:text-4xl">Three disciplines. One team.</h2>
+
+      <div class="mt-7 grid gap-4 lg:grid-cols-3 lg:gap-5">
+
+        <article class="card">
+          <div class="flex items-center">
+            <span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8 16v-4M12.5 16V8M17 16v-6"/></svg></span>
+            <svg class="icon card-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </div>
+          <h3 class="mt-5 text-xl font-bold"><a class="card-link" href="#contact" data-service="Accounting & Bookkeeping">Accounting & Financial Operations</a></h3>
+          <p class="mt-2 text-soft">Clean books and clear cash flow.</p>
+          <ul class="mt-auto flex flex-wrap gap-2 pt-5">
+            <li class="pill">Bookkeeping</li>
+            <li class="pill">QuickBooks</li>
+            <li class="pill">Payroll & Reconciliations</li>
+            <li class="pill">Cash Flow & Reporting</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="flex items-center">
+            <span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span>
+            <svg class="icon card-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </div>
+          <h3 class="mt-5 text-xl font-bold"><a class="card-link" href="#contact" data-service="IT & AI Automation">Technology & Intelligent Automation</a></h3>
+          <p class="mt-2 text-soft">Connected systems, less manual work.</p>
+          <ul class="mt-auto flex flex-wrap gap-2 pt-5">
+            <li class="pill">IT Support</li>
+            <li class="pill">AI Integration</li>
+            <li class="pill">Workflow Automation</li>
+            <li class="pill">BI Dashboards</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="flex items-center">
+            <span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 6h6a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6"/></svg></span>
+            <svg class="icon card-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </div>
+          <h3 class="mt-5 text-xl font-bold"><a class="card-link" href="#contact" data-service="Operations & Logistics">Business Operations & Process Optimization</a></h3>
+          <p class="mt-2 text-soft">Leaner processes that hold up day to day.</p>
+          <ul class="mt-auto flex flex-wrap gap-2 pt-5">
+            <li class="pill">Operational Audits</li>
+            <li class="pill">Compliance</li>
+            <li class="pill">Vendor & Logistics</li>
+            <li class="pill">Workforce Coordination</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== ENGAGEMENT MODELS ============================== -->
+  <section id="engagements" class="py-8 lg:py-10" aria-labelledby="engagements-title">
+    <div class="wrap">
+      <h2 id="engagements-title" class="text-3xl font-extrabold sm:text-4xl">Choose how we plug in</h2>
+
+      <div class="mt-7 grid gap-4 lg:grid-cols-3 lg:gap-5">
+
+        <article class="card">
+          <div class="flex items-center">
+            <span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".75"/></svg></span>
+            <svg class="icon card-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </div>
+          <h3 class="mt-5 text-xl font-bold"><a class="card-link" href="#contact" data-service="One-Time Project">Project-Based</a></h3>
+          <p class="mt-2 text-soft">Targeted cleanups, system builds, and automations.</p>
+        </article>
+
+        <article class="card card-featured">
+          <div class="flex items-center gap-3">
+            <span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4L20 15"/><path d="M20 20v-5h-5"/></svg></span>
+            <span class="rounded-full bg-accent px-3 py-1 text-sm font-bold text-ink">Recommended</span>
+            <svg class="icon card-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </div>
+          <h3 class="mt-5 text-xl font-bold"><a class="card-link" href="#contact" data-service="Monthly Managed Services">Monthly Managed</a></h3>
+          <p class="mt-2 text-soft">Ongoing financial, IT, and operational support.</p>
+        </article>
+
+        <article class="card">
+          <div class="flex items-center">
+            <span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/></svg></span>
+            <svg class="icon card-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </div>
+          <h3 class="mt-5 text-xl font-bold"><a class="card-link" href="#contact" data-service="Advisory & Audits">Advisory & Audits</a></h3>
+          <p class="mt-2 text-soft">Strategy, compliance, and process optimization.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ######################################################################
+       [SWAP 3: PROMO]  START OF SEASONAL SPOTLIGHT
+
+       To change it:  edit the heading and button text. Set data-service to any
+                      option in the contact form's dropdown, spelled the same.
+       To remove it:  delete everything from START to END.
+                      Nothing else on the page depends on it.
+       ###################################################################### -->
+  <section id="spotlight" aria-labelledby="promo-title">
+    <div class="wrap">
+      <div class="promo flex flex-col items-start gap-4 p-5 sm:flex-row sm:items-center sm:gap-5 sm:px-6">
+        <span class="badge badge-sm"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span>
+        <h2 id="promo-title" class="text-lg font-bold sm:flex-1 sm:text-xl"><span class="text-accent">Q1 Spotlight:</span> Year-End QuickBooks Cleanup & 1099 Prep Support</h2>
+        <a class="btn btn-primary shrink-0" href="#contact" data-service="QuickBooks Cleanup & 1099 Prep">Get a quote</a>
+      </div>
+    </div>
+  </section>
+  <!-- ######################################################################
+       [SWAP 3: PROMO]  END OF SEASONAL SPOTLIGHT
+       ###################################################################### -->
+
+  <!-- ============================== CONTACT ============================== -->
+  <section id="contact" class="glow-left py-14 lg:py-16" aria-labelledby="contact-title">
+    <div class="wrap grid items-center gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
+      <div>
+        <h2 id="contact-title" class="text-3xl font-extrabold sm:text-4xl">Tell us what's slowing you down</h2>
+        <p class="mt-3 max-w-md text-lg text-soft">Our team will match you with the right specialist.</p>
+
+        <address class="mt-7 grid gap-4 not-italic sm:text-lg">
+          <a class="nowrap flex items-center gap-3 sm:gap-4 transition-colors hover:text-accent" href="mailto:solutions@push--forward.com">
+            <span class="badge badge-sm"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+            solutions@push--forward.com
+          </a>
+          <a class="nowrap flex items-center gap-3 sm:gap-4 transition-colors hover:text-accent" href="tel:+14156911990">
+            <span class="badge badge-sm"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.5l1.7 4.6-2.2 1.6a12 12 0 0 0 6.3 6.3l1.6-2.2 4.6 1.7V19a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.7a2 2 0 0 1 2-2.2z"/></svg></span>
+            (415) 691-1990
+          </a>
+          <span class="flex items-center gap-4">
+            <span class="badge badge-sm"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11.5a7 7 0 0 1 14 0C19 15 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+            Sacramento, CA & Remote Nationwide
+          </span>
+        </address>
+      </div>
+
+      <!-- ####################################################################
+           [SWAP 1: FORMSPREE]
+           1. Create a form at https://formspree.io using solutions@push--forward.com
+           2. Copy its ID, the part after /f/ in the endpoint URL
+           3. Replace YOUR_FORM_ID in the action below
+           Until then, the form tells visitors to email or call instead.
+           #################################################################### -->
+      <form id="contact-form" class="grid gap-4 rounded-2xl border border-line bg-card p-5 sm:p-7" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Business Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="service">Service Needed</label>
+          <select id="service" name="service_needed" required>
+            <option>Free 15-Min Ops Audit</option>
+            <option>Accounting & Bookkeeping</option>
+            <option>QuickBooks Cleanup & 1099 Prep</option>
+            <option>IT & AI Automation</option>
+            <option>Operations & Logistics</option>
+            <option>One-Time Project</option>
+            <option>Monthly Managed Services</option>
+            <option>Advisory & Audits</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Brief Message <span class="font-normal text-soft">(optional)</span></label>
+          <textarea id="message" name="message" rows="3"></textarea>
+        </div>
+
+        <!-- Email subject line, and a hidden spam trap that people never see -->
+        <input type="hidden" name="_subject" value="New inquiry from push--forward.com">
+        <div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+
+        <button id="submit-btn" type="submit" class="btn btn-primary w-full">Send request</button>
+        <p id="form-status" class="form-status" role="status" tabindex="-1"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="border-t border-line bg-ink py-5">
+  <div class="wrap flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+    <img src="./logo.png" alt="PUSH--FORWARD Logo" width="720" height="497" loading="lazy" class="h-14 w-auto shrink-0">
+    <p class="text-sm text-soft">© <span id="year">2026</span> <span class="nowrap">PUSH--FORWARD</span> | Business Operations Consulting & Managed Services</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ########################################################################
+     [SWAP 2: SCHEDULING]
+     Paste your booking link between the quotes, for example
+       'https://calendly.com/your-name/15-minute-audit'
+     Both free-audit buttons (header and hero) then open it in a new tab.
+     Leave it empty and they scroll to the contact form.
+     ######################################################################## */
+  var SCHEDULING_URL = '';
+
+  /* ---------- Keeps the footer year current ---------- */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  if (SCHEDULING_URL) {
+    document.querySelectorAll('[data-booking]').forEach(function (link) {
+      link.href = SCHEDULING_URL;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.removeAttribute('data-service');
+    });
+  }
+
+  /* ---------- Links with data-service preselect the form's dropdown ---------- */
+  var service = document.getElementById('service');
+  document.querySelectorAll('[data-service]').forEach(function (link) {
+    link.addEventListener('click', function () { service.value = link.dataset.service; });
+  });
+
+  /* ---------- Contact form: sends in place, without leaving the page ---------- */
+  var form = document.getElementById('contact-form');
+  var submitBtn = document.getElementById('submit-btn');
+  var statusBox = document.getElementById('form-status');
+  var FALLBACK = 'Email solutions@push--forward.com or call (415) 691-1990.';
+
+  function showStatus(text, isError) {
+    statusBox.textContent = text;
+    statusBox.classList.toggle('is-error', isError);
+    statusBox.focus();
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    if (form.action.indexOf('YOUR_FORM_ID') !== -1) {
+      showStatus('This form is not connected yet. ' + FALLBACK, true);
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { Accept: 'application/json' }
+    }).then(function (res) {
+      if (!res.ok) throw new Error('Request failed: ' + res.status);
+      form.reset();
+      showStatus('Request sent. Our team will reply by email.', false);
+    }).catch(function () {
+      showStatus('Your request was not sent. Check your connection and try again, or reach us directly. ' + FALLBACK, true);
+    }).then(function () {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send request';
+    });
+  });
+})();
+</script>
+</body>
+</html>
