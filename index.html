@@ -4,10 +4,11 @@
 <!--
 ================================================================================
   PUSH--FORWARD | push--forward.com
-  Single-page site. Upload these three files to the same folder:
+  Single-page site. Keep these files together:
     index.html
-    logo.png        header, footer, favicon
-    logo-hero.jpg   hero visual, social share image
+    logo.png        favicon, social and structured-data logo
+    logo-hero.jpg   social share image
+    images/         compressed WebP images shown on the page
 
   WHAT TO SWAP (search this file for the tag in brackets)
     [SWAP 1: FORMSPREE]    The contact form's action URL
@@ -173,6 +174,14 @@
     .card-arrow { width: 1.25rem; height: 1.25rem; margin-left: auto; color: var(--text-soft); transition: color .2s, transform .2s; }
     .card:hover .card-arrow, .card:focus-within .card-arrow { color: var(--accent-green); transform: translateX(4px); }
 
+    /* ---------- Card illustrations ---------- */
+    .card-media {
+      margin: -1.5rem -1.5rem 1.25rem; overflow: hidden;
+      border-radius: 1rem 1rem 0 0; border-bottom: 1px solid var(--line); background: var(--bg-dark);
+    }
+    .card-media img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .4s; }
+    .card:hover .card-media img, .card:focus-within .card-media img { transform: scale(1.03); }
+
     /* ---------- Icons ---------- */
     .icon { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
     .badge {
@@ -216,7 +225,8 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; }
-      .btn:hover, .card:hover, .card:focus-within, .card:hover .card-arrow, .card:focus-within .card-arrow { transform: none; }
+      .btn:hover, .card:hover, .card:focus-within, .card:hover .card-arrow, .card:focus-within .card-arrow,
+      .card:hover .card-media img, .card:focus-within .card-media img { transform: none; }
     }
   }
 </style>
@@ -247,7 +257,7 @@
 <header class="sticky top-0 z-50 border-b border-line bg-ink">
   <div class="wrap flex items-center justify-between gap-4 py-2">
     <a href="#top" class="shrink-0" aria-label="PUSH--FORWARD home">
-      <img src="./logo.png" alt="PUSH--FORWARD Logo" width="720" height="497" class="h-14 w-auto">
+      <img src="./images/push-forward-logo.webp" alt="PUSH--FORWARD Logo" width="360" height="249" class="h-14 w-auto">
     </a>
     <nav class="flex items-center gap-8" aria-label="Main">
       <a class="hidden py-2 font-medium transition-colors hover:text-accent sm:block" href="#services">Solutions</a>
@@ -275,6 +285,7 @@
         <p class="mt-5 max-w-lg text-lg text-soft">
           Integrated accounting, intelligent automation, and business operations—deployed by vetted specialists under one roof.
         </p>
+        <p class="mt-3 max-w-lg text-soft">Based in Sacramento, CA, and working with small businesses nationwide.</p>
         <div class="mt-7 flex flex-wrap gap-3">
           <a class="btn btn-primary" href="#contact" data-booking data-service="Free 15-Min Ops Audit">Free 15-Min Ops Audit</a>
           <a class="btn btn-secondary" href="#services">Explore Solutions</a>
@@ -282,7 +293,10 @@
       </div>
       <div class="frame">
         <!-- Decorative: the name is already announced by the header logo -->
-        <img src="./logo-hero.jpg" alt="" width="1884" height="1472" fetchpriority="high" class="block aspect-[16/10] w-full object-cover">
+        <img src="./images/push-forward-arrow-hero-1200.webp"
+             srcset="./images/push-forward-arrow-hero-640.webp 640w, ./images/push-forward-arrow-hero-1200.webp 1200w"
+             sizes="(min-width: 1024px) 600px, 100vw"
+             alt="" width="1200" height="938" fetchpriority="high" class="block aspect-[16/10] w-full object-cover">
       </div>
     </div>
   </section>
@@ -291,31 +305,47 @@
   <section id="services" class="py-8 lg:py-10" aria-labelledby="services-title">
     <div class="wrap">
       <h2 id="services-title" class="text-3xl font-extrabold sm:text-4xl">Three disciplines. One team.</h2>
+      <p class="mt-3 max-w-3xl text-lg text-soft">Sacramento bookkeeping and QuickBooks consulting, accounts receivable support, small-business IT support, and business process automation, coordinated by one team so nothing falls between vendors.</p>
 
       <div class="mt-7 grid gap-4 lg:grid-cols-3 lg:gap-5">
 
         <article class="card">
+          <div class="card-media">
+            <img src="./images/accounting-bookkeeping-financial-reporting-dashboard-640.webp"
+                 srcset="./images/accounting-bookkeeping-financial-reporting-dashboard-640.webp 640w, ./images/accounting-bookkeeping-financial-reporting-dashboard-1200.webp 1200w"
+                 sizes="(min-width: 1024px) 380px, (min-width: 640px) 90vw, 100vw"
+                 width="1200" height="750" loading="lazy" decoding="async"
+                 alt="Illustration of a bookkeeping dashboard with a cash flow chart, reconciled bank accounts and accounts receivable aging bars">
+          </div>
           <div class="flex items-center">
             <span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8 16v-4M12.5 16V8M17 16v-6"/></svg></span>
             <svg class="icon card-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
           </div>
           <h3 class="mt-5 text-xl font-bold"><a class="card-link" href="#contact" data-service="Accounting & Bookkeeping">Accounting & Financial Operations</a></h3>
-          <p class="mt-2 text-soft">Clean books and clear cash flow.</p>
+          <p class="mt-2 text-soft">Clean books and clear cash flow. Bookkeeping, QuickBooks cleanup, reconciliations, and receivables follow-up that keep month-end on track.</p>
           <ul class="mt-auto flex flex-wrap gap-2 pt-5">
             <li class="pill">Bookkeeping</li>
             <li class="pill">QuickBooks</li>
+            <li class="pill">Accounts Receivable</li>
             <li class="pill">Payroll & Reconciliations</li>
             <li class="pill">Cash Flow & Reporting</li>
           </ul>
         </article>
 
         <article class="card">
+          <div class="card-media">
+            <img src="./images/it-support-business-process-automation-workflow-640.webp"
+                 srcset="./images/it-support-business-process-automation-workflow-640.webp 640w, ./images/it-support-business-process-automation-workflow-1200.webp 1200w"
+                 sizes="(min-width: 1024px) 380px, (min-width: 640px) 90vw, 100vw"
+                 width="1200" height="750" loading="lazy" decoding="async"
+                 alt="Illustration of an automated workflow: invoices, emails and forms pass through a central hub and become ledger entries, reports and alerts">
+          </div>
           <div class="flex items-center">
             <span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span>
             <svg class="icon card-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
           </div>
           <h3 class="mt-5 text-xl font-bold"><a class="card-link" href="#contact" data-service="IT & AI Automation">Technology & Intelligent Automation</a></h3>
-          <p class="mt-2 text-soft">Connected systems, less manual work.</p>
+          <p class="mt-2 text-soft">Connected systems, less manual work. Day-to-day IT support, AI integration, and automations that remove repetitive data entry and reporting.</p>
           <ul class="mt-auto flex flex-wrap gap-2 pt-5">
             <li class="pill">IT Support</li>
             <li class="pill">AI Integration</li>
@@ -325,12 +355,19 @@
         </article>
 
         <article class="card">
+          <div class="card-media">
+            <img src="./images/business-operations-logistics-process-map-640.webp"
+                 srcset="./images/business-operations-logistics-process-map-640.webp 640w, ./images/business-operations-logistics-process-map-1200.webp 1200w"
+                 sizes="(min-width: 1024px) 380px, (min-width: 640px) 90vw, 100vw"
+                 width="1200" height="750" loading="lazy" decoding="async"
+                 alt="Illustration of an order tracker moving from order to pack, ship and invoice, above a map of connected locations and inventory">
+          </div>
           <div class="flex items-center">
             <span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 6h6a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6"/></svg></span>
             <svg class="icon card-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
           </div>
           <h3 class="mt-5 text-xl font-bold"><a class="card-link" href="#contact" data-service="Operations & Logistics">Business Operations & Process Optimization</a></h3>
-          <p class="mt-2 text-soft">Leaner processes that hold up day to day.</p>
+          <p class="mt-2 text-soft">Leaner processes that hold up day to day. Operational audits, vendor and logistics coordination, and clear, documented workflows.</p>
           <ul class="mt-auto flex flex-wrap gap-2 pt-5">
             <li class="pill">Operational Audits</li>
             <li class="pill">Compliance</li>
@@ -477,8 +514,8 @@
 <!-- ============================== FOOTER ============================== -->
 <footer class="border-t border-line bg-ink py-5">
   <div class="wrap flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
-    <img src="./logo.png" alt="PUSH--FORWARD Logo" width="720" height="497" loading="lazy" class="h-14 w-auto shrink-0">
-    <p class="text-sm text-soft">© <span id="year">2026</span> <span class="nowrap">PUSH--FORWARD</span> | Business Operations Consulting & Managed Services</p>
+    <img src="./images/push-forward-logo.webp" alt="PUSH--FORWARD Logo" width="360" height="249" loading="lazy" decoding="async" class="h-14 w-auto shrink-0">
+    <p class="text-sm text-soft">© <span id="year">2026</span> <span class="nowrap">PUSH--FORWARD</span> | Business Operations Consulting & Managed Services | Sacramento, CA</p>
   </div>
 </footer>
 
